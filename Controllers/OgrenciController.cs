@@ -34,7 +34,12 @@ namespace efCoreApp1.Controllers
             {
                 return NotFound();
             }
-            var ogrenciler = await _context.Ogrenciler.FindAsync(id);
+            var ogrenciler = await 
+                _context
+                .Ogrenciler
+                .Include( x => x.KursKayitlari)
+                .ThenInclude( x => x.Kurs)
+                .FirstOrDefaultAsync(x => x.OgrenciId == id);
 
             if (ogrenciler == null)
             {

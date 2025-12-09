@@ -1,0 +1,20 @@
+﻿@* @model KursKayit
+<h2>KursKayit Güncelle </h2>
+<hr>
+<form asp-controller="KursKayit" asp-action="Edit" method="post">
+	<input type="hidden" asp-for="KayitId">
+	<div class="mb-3">
+	<label asp-for="@Model.Ogrenci.AdSoyad" class="form-label">Öğrenci Adı</label>
+		<select asp-for="OgrenciId" asp-items="ViewBag.Ogrenciler" class="form-select">
+			<option value="">Seçiniz</option>
+		</select>
+	</div>
+	<div class="mb-3">
+		<label asp-for="@Model.Kurs.Baslik" class="form-label">Kurs Adı</label>
+		<select asp-for="KursId" asp-items="ViewBag.Kurslar" class="form-select">
+			<option value="">Seçiniz</option>
+		</select>
+	</div>
+	<button type="submit" class="btn btn-primary">Kaydet</button>
+</form>
+ *@

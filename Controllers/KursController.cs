@@ -37,7 +37,12 @@ namespace efCoreApp1.Controllers
                 return NotFound();
             }
 
-            var kurs = await _context.Kurslar.FindAsync(id);
+            var kurs = await 
+                _context
+                .Kurslar
+                .Include( x=>x.KursKayitlari)
+                .ThenInclude( x=> x.Ogrenci)
+                .FirstOrDefaultAsync( x => x.KursId == id);
             if(kurs == null)
             {
                 return NotFound();
