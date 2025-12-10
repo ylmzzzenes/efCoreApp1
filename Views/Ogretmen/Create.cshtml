@@ -1,0 +1,21 @@
+﻿@model Ogretmen
+<h2>Öğretmen Ekle</h2>
+<form asp-controller="Ogretmen" asp-action="Create" method="post">
+	<div class="mb-3">
+		<label asp-for="Ad" class="form-label">Öğretmen Adı</label>
+		<input asp-for="Ad" class="form-control">
+	</div>
+	<div class="mb-3">
+		<label asp-for="Soyad" class="form-label">Öğretme Soyadı</label>
+		<input asp-for="Soyad" class="form-control">
+	</div>
+	<div class="mb-3">
+		<label asp-for="Eposta" class="form-label">Ögrenci Eposta</label>
+		<input asp-for="Eposta" class="form-control">
+	</div>
+	<div class="mb-3">
+		<label asp-for="Telefon" class="form-label">Ögrenci Telefon</label>
+		<input asp-for="Telefon" class="form-control">
+	</div>
+	<button type="submit" class="btn btn-primary">Kaydet</button>
+</form>

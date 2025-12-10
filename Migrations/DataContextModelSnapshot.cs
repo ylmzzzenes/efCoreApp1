@@ -33,7 +33,12 @@ namespace efCoreApp1.Migrations
                     b.Property<string>("Baslik")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("OgretmenId")
+                        .HasColumnType("int");
+
                     b.HasKey("KursId");
+
+                    b.HasIndex("OgretmenId");
 
                     b.ToTable("Kurslar");
                 });
@@ -89,6 +94,43 @@ namespace efCoreApp1.Migrations
                     b.ToTable("Ogrenciler");
                 });
 
+            modelBuilder.Entity("efCoreApp1.Data.Ogretmen", b =>
+                {
+                    b.Property<int>("OgretmenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OgretmenId"));
+
+                    b.Property<string>("Ad")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("BaslamaTarihi")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Eposta")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Soyad")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Telefon")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("OgretmenId");
+
+                    b.ToTable("Ogretmenler");
+                });
+
+            modelBuilder.Entity("efCoreApp1.Data.Kurs", b =>
+                {
+                    b.HasOne("efCoreApp1.Data.Ogretmen", "Ogretmen")
+                        .WithMany("Kurslar")
+                        .HasForeignKey("OgretmenId");
+
+                    b.Navigation("Ogretmen");
+                });
+
             modelBuilder.Entity("efCoreApp1.Data.KursKayit", b =>
                 {
                     b.HasOne("efCoreApp1.Data.Kurs", "Kurs")
@@ -116,6 +158,11 @@ namespace efCoreApp1.Migrations
             modelBuilder.Entity("efCoreApp1.Data.Ogrenci", b =>
                 {
                     b.Navigation("KursKayitlari");
+                });
+
+            modelBuilder.Entity("efCoreApp1.Data.Ogretmen", b =>
+                {
+                    b.Navigation("Kurslar");
                 });
 #pragma warning restore 612, 618
         }

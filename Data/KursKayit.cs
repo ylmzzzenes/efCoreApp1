@@ -12,6 +12,7 @@ namespace efCoreApp1.Data
         public Kurs Kurs { get; set; } = null!;
 
         public DateTime KayitTarihi { get; set; }
+       
 
 
     }

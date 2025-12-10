@@ -43,11 +43,11 @@ namespace efCoreApp1.Controllers
         //[HttpGet]
         //public async Task<IActionResult> Edit(int? id)
         //{
-        //    if( id == null)
+        //    if (id == null)
         //    {
         //        return NotFound();
         //    }
-        //    var kurskayit = await 
+        //    var kurskayit = await
         //        _context
         //        .KursKayitlari
         //        .Include(x => x.Ogrenci)
@@ -79,7 +79,7 @@ namespace efCoreApp1.Controllers
         //        }
         //        catch (DbUpdateException)
         //        {
-        //            if (!_context.KursKayitlari.Any(x => x.KursId == id))
+        //            if (!_context.KursKayitlari.Any(x => x.KayitId == id))
         //            {
         //                return NotFound();
         //            }
