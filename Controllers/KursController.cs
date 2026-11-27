@@ -96,6 +96,7 @@ namespace efCoreApp1.Controllers
                 }
                 return RedirectToAction("Index");
             }
+            ViewBag.Ogretmenler = new SelectList(await _context.Ogretmenler.ToListAsync(), "OgretmenId", "AdSoyad");
             return View(model);
         }
 
